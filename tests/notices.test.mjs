@@ -44,6 +44,15 @@ describe("third-party Rust notices", () => {
     assert.doesNotMatch(notices, /THIRD_PARTY_RUST\.md/);
   });
 
+  test("the main notices name the vendored files a reviewer asks about", async () => {
+    const notices = await read("THIRD_PARTY_NOTICES.md");
+    // `stt.js` and `gpu/` ship but never run on the CPU: say so, and say why they are there.
+    for (const path of ["stt.js", "gpu/", "wasm-threads/"]) {
+      assert.ok(notices.includes(`\`${path}\``), `${path} is unexplained in THIRD_PARTY_NOTICES.md`);
+    }
+    assert.match(notices, /never calls|never loads/);
+  });
+
   test("vendor-runtime copies the notices into the extension", async () => {
     const vendor = await read("scripts/vendor-runtime.mjs");
     assert.match(vendor, /"THIRD_PARTY_LICENSES\.md"/);

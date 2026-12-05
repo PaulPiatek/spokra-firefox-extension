@@ -212,6 +212,26 @@ For a public AMO listing, change `sign.channel` to `"listed"` in `.web-ext-confi
 checkpoint (~54 MB compressed), whose Apache-2.0 licence permits redistribution; imported models
 and voices are not packaged.
 
+### Notes for reviewers
+
+The XPI is one thing: phonon-tts 0.8.1. Everything under `src/vendor/phonon-tts/` is that npm
+package copied verbatim by `npm run vendor` — no local edits, no bundling or minification, and
+`VERSION` names the release it came from. It is generated and not tracked; `package-lock.json`
+pins it.
+
+- The four `.wasm` builds (~21 MB) come with that release, which upstream compiled from its own
+  repository at the same tag. This repository builds nothing: no Rust toolchain is involved, so the
+  source archive for a submission is that upstream release, not this project.
+- Those binaries contain the Graphon speech-to-text engine as well as speech synthesis; upstream
+  ships one build for both. The extension only ever calls the synthesis side.
+- Two JavaScript files are present only because the runtime imports them statically, and are never
+  executed here: `stt.js` (re-exported by `index.js`) and, on the default CPU device, `gpu/*`
+  (imported by `worker.js`). A copy without them cannot be imported at all.
+- Nothing runs remote code and there is no network access at runtime: the checkpoint, the voices
+  and the runtime are local files, and generation happens in the extension's own worker.
+- Licences, versions and attributions: `THIRD_PARTY_NOTICES.md`, which ships in the XPI and points
+  at the runtime's `LICENSE-MIT`, `LICENSE-APACHE` and its Rust crate notices.
+
 ## How it fits together
 
 | Path | What it is |

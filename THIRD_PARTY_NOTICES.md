@@ -16,8 +16,13 @@ The files are copied verbatim by `scripts/vendor-runtime.mjs`, which records the
 
 The same licence covers the xn-ptts code compiled into the WebAssembly builds in `wasm/` and
 `wasm-threads/`, the WebGPU engine in `gpu/` (JavaScript, loaded by `worker.js` when a GPU is
-used), and the `wasm-bindgen-rayon` worker helper that ships with them, which its own authors
-publish under MIT OR Apache-2.0.
+used), the Graphon speech-to-text client in `stt.js` (re-exported by `index.js`; the extension
+never loads it), and the `wasm-bindgen-rayon` worker helper that ships with them, which its own
+authors publish under MIT OR Apache-2.0. These are the package's own files, copied unmodified.
+
+The same builds also contain the Graphon speech-to-text engine, which the extension never calls:
+upstream ships one binary for both engines. It is why the crate list below includes `graphon`,
+`rustfft` and `rubato` alongside the speech-synthesis crates.
 
 Those builds also link crates from the xn-ptts dependency tree. Since `phonon-tts` 0.4.2 the
 package ships the notices for them, with their versions and the full text of every licence they
