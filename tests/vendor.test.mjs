@@ -31,6 +31,7 @@ async function references(path) {
   const text = await readFile(new URL(path, packageRoot), "utf8");
   const patterns = [
     /\bfrom\s*["'](\.[^"']+)["']/g,
+    /\bimport\s*["'](\.[^"']+)["']/g,
     /\bimport\s*\(\s*["'](\.[^"']+)["']/g,
     /new URL\(\s*["'](\.[^"']+)["']/g
   ];

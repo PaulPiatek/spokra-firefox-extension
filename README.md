@@ -13,7 +13,8 @@ API key, no network at runtime.
 - **Runs on the CPU** by default; on a typical laptop the CPU build is around 5× faster than
   real time, single-threaded. **WebGPU** is opt-in, experimental and slow to start: Firefox
   translates about 40 GPU kernels on the first load, which takes roughly two minutes, and does it
-  again after a restart or a settings change.
+  again after a restart or a settings change. It is also unreliable for longer text — Firefox can
+  lose the GPU device after a few seconds of speech, and the audio then stops with a WebGPU error.
 - **Options page** — import the model folder, import voices, language, device, temperature,
   speaking rate, and a Speak button for trying a sentence.
 

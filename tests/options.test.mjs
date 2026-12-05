@@ -331,7 +331,7 @@ describe("options page", () => {
     assert.match(warning.textContent, /German/);
   });
 
-  test("warns that a WebGPU load takes minutes to compile its shaders", async () => {
+  test("warns that a WebGPU load takes minutes to compile its shaders and then loses the device", async () => {
     await load();
 
     const device = elements.get("device");
@@ -342,6 +342,7 @@ describe("options page", () => {
     const warning = elements.get("device-warning");
     assert.equal(warning.classList.contains("hidden"), false);
     assert.match(warning.textContent, /roughly two minutes/);
+    assert.match(warning.textContent, /lose the GPU device/);
     assert.match(warning.textContent, /CPU/);
 
     device.value = "cpu";
