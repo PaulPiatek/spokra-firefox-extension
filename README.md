@@ -11,8 +11,9 @@ API key, no network at runtime.
 - **Streams** — the first audio starts as soon as the first 80 ms frame is generated; the rest
   keeps generating while it plays.
 - **Runs on the CPU** by default; on a typical laptop the CPU build is around 5× faster than
-  real time, single-threaded. **WebGPU** is opt-in and marked experimental: Firefox runs out
-  of graphics memory after about three minutes of audio, so it is only useful for short texts.
+  real time, single-threaded. **WebGPU** is opt-in, experimental and slow to start: Firefox
+  translates about 40 GPU kernels on the first load, which takes roughly two minutes, and does it
+  again after a restart or a settings change.
 - **Options page** — import the model folder, import voices, language, device, temperature,
   speaking rate, and a Speak button for trying a sentence.
 
@@ -224,7 +225,7 @@ and voices are not packaged.
 | `src/selection.js` | Reads the page selection block by block and closes each block as a sentence for the model. |
 | `src/settings.js` | Language, voice, device, temperature, imported model name. |
 | `src/options.*` | Settings UI, model import/delete, live status. |
-| `src/vendor/phonon-tts/` | [`phonon-tts`](https://www.npmjs.com/package/phonon-tts) 0.6.0, copied from `node_modules` by `npm run vendor` (generated, not tracked). Plain ES modules plus the wasm builds and the notices for the Rust crates linked into them. |
+| `src/vendor/phonon-tts/` | [`phonon-tts`](https://www.npmjs.com/package/phonon-tts) 0.8.1, copied from `node_modules` by `npm run vendor` (generated, not tracked). Plain ES modules, the wasm builds, the WebGPU engine in `gpu/`, and the notices for the Rust crates linked into them. |
 | `scripts/fetch-model.mjs` | Downloads a checkpoint (and voices) from Hugging Face into `models/`. |
 | `scripts/package-assets.mjs` | Copies the notices and the bundled checkpoint into `src/` before `web-ext` packs it. |
 

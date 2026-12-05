@@ -73,6 +73,26 @@
   raise the default without re-measuring, and treat WebGPU as short-utterance only until the
   upstream fix lands. Observe the failure with `about:logging` and the `WebGPU` preset — the
   `CanvasRenderer` thread of the GPU process carries the log.
+- **Since phonon-tts 0.7, a WebGPU load also spends about two minutes compiling shaders.** The
+  engine builds 43 compute pipelines at load, and Firefox translates each WGSL module with naga
+  on one CPU core. Measured on 160.0.1 with a hardware adapter that reports no `subgroups` (so
+  the shared-memory kernel variants, the slow ones): 0.2 s to repack and upload the 56 MB weight
+  blob, then 40 ms–8 s per pipeline and 111 s to the first utterance, voice preload included —
+  `lm-pqkv` alone is 8 s and every `gemm` variant ~5.5 s. Nothing in `about:config` helps;
+  Firefox 160's `StaticPrefList.yaml` has only `dom.webgpu.*` and `gfx.webgpu.ignore-blocklist`,
+  with no shader-cache or parallel-compile switch. The engine dies with the event page, and
+  `needsReload` disposes it on a device, language, model or rate change, so a cold Speak after
+  idle pays it again. That is why the options page calls WebGPU slow rather than just
+  experimental, and why the CPU must stay the default.
+- **A phonon-tts bump can add a file `index.js` imports statically, and the vendor list is
+  hand-written.** 0.8.0 moved the page side of the worker into `client.js` and added `stt.js`
+  (Graphon speech-to-text, which the extension never loads); `index.js` imports the first and
+  re-exports the second, so a copy without either cannot be imported at all — no speech, CPU
+  included, and no error until the worker never answers. `tests/vendor.test.mjs` walks the static
+  imports from `index.js` and `worker.js` and fails on a missing entry, which is why 0.8.1 copies
+  both. The same release grew `THIRD_PARTY_LICENSES.md` from 133 to 141 crates (the STT side links
+  `graphon`, `rustfft`, `rubato` and friends) under the same four licences, so the notices needed
+  no new terms.
 - **The 40m models are gated on Hugging Face.** `hf://` URLs cannot be used from the browser (no
   token); the extension reads the bundled 31m checkpoint and models imported through the options
   page.

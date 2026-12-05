@@ -308,8 +308,10 @@ function render(state) {
   if (settings.device === "webgpu") {
     els.deviceWarning.classList.remove("hidden");
     els.deviceWarning.textContent =
-      "WebGPU is experimental: Firefox runs out of graphics memory after about three minutes " +
-      "of speech, and the audio then stops with a WebGPU error. Use the CPU for long texts.";
+      "WebGPU is experimental and slow to start on Firefox: the engine compiles about 40 GPU " +
+      "kernels on the first load, which takes roughly two minutes, and it compiles them again " +
+      "after a restart or a settings change. The CPU starts in about a second; use it unless you " +
+      "are deliberately testing WebGPU.";
   } else {
     els.deviceWarning.classList.add("hidden");
     els.deviceWarning.textContent = "";

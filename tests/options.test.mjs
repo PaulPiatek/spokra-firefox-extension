@@ -331,7 +331,7 @@ describe("options page", () => {
     assert.match(warning.textContent, /German/);
   });
 
-  test("warns that WebGPU runs out of graphics memory on long text", async () => {
+  test("warns that a WebGPU load takes minutes to compile its shaders", async () => {
     await load();
 
     const device = elements.get("device");
@@ -341,7 +341,7 @@ describe("options page", () => {
 
     const warning = elements.get("device-warning");
     assert.equal(warning.classList.contains("hidden"), false);
-    assert.match(warning.textContent, /out of graphics memory/);
+    assert.match(warning.textContent, /roughly two minutes/);
     assert.match(warning.textContent, /CPU/);
 
     device.value = "cpu";

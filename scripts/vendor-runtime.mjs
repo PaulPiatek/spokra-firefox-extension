@@ -18,6 +18,12 @@ const target = join(root, "src", "vendor", "phonon-tts");
 const files = [
   "index.js",
   "worker.js",
+  // `client.js` is the page side of the worker, split out of `index.js` in 0.8. `stt.js` is the
+  // Graphon speech-to-text engine, which the extension never loads, but `index.js` re-exports it
+  // statically, so a vendored copy without it cannot be imported at all. `tests/vendor.test.mjs`
+  // walks the imports and fails on either.
+  "client.js",
+  "stt.js",
   "fetch.js",
   "hub.js",
   "wav.js",
@@ -29,7 +35,9 @@ const files = [
   "LICENSE-APACHE",
   "THIRD_PARTY_LICENSES.md"
 ];
-const directories = ["wasm", "wasm-threads"];
+// `gpu/` is the WebGPU engine. `worker.js` imports it statically, so it has to be here even
+// though the extension defaults to the CPU: a missing file stops the worker from loading.
+const directories = ["gpu", "wasm", "wasm-threads"];
 
 const version = JSON.parse(await readFile(join(source, "package.json"), "utf8")).version;
 

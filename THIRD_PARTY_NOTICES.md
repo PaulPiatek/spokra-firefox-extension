@@ -15,8 +15,9 @@ The files are copied verbatim by `scripts/vendor-runtime.mjs`, which records the
 `src/vendor/phonon-tts/VERSION`. No modifications are made to them.
 
 The same licence covers the xn-ptts code compiled into the WebAssembly builds in `wasm/` and
-`wasm-threads/`, and the `wasm-bindgen-rayon` worker helper that ships with them, which its own
-authors publish under MIT OR Apache-2.0.
+`wasm-threads/`, the WebGPU engine in `gpu/` (JavaScript, loaded by `worker.js` when a GPU is
+used), and the `wasm-bindgen-rayon` worker helper that ships with them, which its own authors
+publish under MIT OR Apache-2.0.
 
 Those builds also link crates from the xn-ptts dependency tree. Since `phonon-tts` 0.4.2 the
 package ships the notices for them, with their versions and the full text of every licence they

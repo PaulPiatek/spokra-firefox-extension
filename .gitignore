@@ -1,6 +1,8 @@
 node_modules/
 web-ext-artifacts/
 bench.wav
+# Playwright MCP console logs and page dumps from manual testing.
+.playwright-mcp/
 *.xpi
 src/.amo-upload-uuid
 
