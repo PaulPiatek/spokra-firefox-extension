@@ -214,7 +214,7 @@ and voices are not packaged.
 
 ### Notes for reviewers
 
-The XPI is one thing: phonon-tts 0.8.1. Everything under `src/vendor/phonon-tts/` is that npm
+The XPI is one thing: phonon-tts 0.8.4. Everything under `src/vendor/phonon-tts/` is that npm
 package copied verbatim by `npm run vendor` — no local edits, no bundling or minification, and
 `VERSION` names the release it came from. It is generated and not tracked; `package-lock.json`
 pins it.
@@ -246,7 +246,7 @@ pins it.
 | `src/selection.js` | Reads the page selection block by block and closes each block as a sentence for the model. |
 | `src/settings.js` | Language, voice, device, temperature, imported model name. |
 | `src/options.*` | Settings UI, model import/delete, live status. |
-| `src/vendor/phonon-tts/` | [`phonon-tts`](https://www.npmjs.com/package/phonon-tts) 0.8.1, copied from `node_modules` by `npm run vendor` (generated, not tracked). Plain ES modules, the wasm builds, the WebGPU engine in `gpu/`, and the notices for the Rust crates linked into them. |
+| `src/vendor/phonon-tts/` | [`phonon-tts`](https://www.npmjs.com/package/phonon-tts) 0.8.4, copied from `node_modules` by `npm run vendor` (generated, not tracked). Plain ES modules, the wasm builds, the WebGPU engine in `gpu/`, and the notices for the Rust crates linked into them. |
 | `scripts/fetch-model.mjs` | Downloads a checkpoint (and voices) from Hugging Face into `models/`. |
 | `scripts/package-assets.mjs` | Copies the notices and the bundled checkpoint into `src/` before `web-ext` packs it. |
 

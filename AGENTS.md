@@ -58,7 +58,9 @@
   `[wgpu_hal::dx12::descriptor] Unable to allocate descriptors: RangeAllocationError {
   fragmented_free_length: 3 }`, then `Invalidating command encoder … BindGroup "broadcast_f32"`,
   and only then does `map_async` report `BufferAsyncError`. Nothing reaches the page first: no
-  error scope, no uncaptured error, no `device.lost` rejection.
+  error scope, no uncaptured error, no `device.lost` rejection. Every number below was measured
+  on the phonon-tts 0.8.1 wasm; 0.8.2–0.8.4 rebuilt it (0.8.3 adds the end-of-text full stop) with
+  the kernel set unchanged, so re-measure before leaning on them for a later runtime.
 - **Do not diagnose this with a synthetic loop of uniform bind groups.** The runtime creates and
   drops a bind group per dispatch, so a few seconds of speech is ~530 k of each (530,461 create /
   530,311 drop / 528,353 dispatch, measured on 158.0.1). The counts balance, so it is
@@ -151,7 +153,10 @@
   serializes its source: it must stay self-contained, with no imports or references to other
   module bindings. `prepareSpeechText` closes every block that is followed by another one as a
   sentence; the last block keeps its own ending. The context menu reads the page too;
-  `info.selectionText` is only the fallback where scripting is not allowed.
+  `info.selectionText` is only the fallback where scripting is not allowed. Since 0.8.3 the
+  runtime also ends a text on a full stop when it ends in `)`, `;` or `:`, which used to reach
+  the model on a comma and sometimes kept it talking past the end of the selection; what is left
+  for `prepareSpeechText` is the blocks that end in nothing at all.
 - **`cache: false`** on `PhononTTS.load`: the checkpoint is local, so Cache API copies are pure
   duplication.
 - **Firefox MV3 CSP needs `'wasm-unsafe-eval'`** in `content_security_policy.extension_pages`, or
