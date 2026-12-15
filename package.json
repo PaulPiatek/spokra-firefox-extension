@@ -1,6 +1,6 @@
 {
   "name": "spokra",
-  "version": "0.11.2",
+  "version": "0.11.3",
   "description": "Firefox extension that reads selected text aloud, on-device, with the Phonon 31M voice.",
   "private": true,
   "license": "MIT",
@@ -18,7 +18,7 @@
     "vendor": "node scripts/vendor-runtime.mjs"
   },
   "devDependencies": {
-    "phonon-tts": "0.8.4",
-    "web-ext": "10.9.0"
+    "phonon-tts": "0.9.0",
+    "web-ext": "10.10.0"
   }
 }
