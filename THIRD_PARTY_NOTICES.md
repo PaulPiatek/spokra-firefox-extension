@@ -49,9 +49,10 @@ The extension package includes the English Phonon 31M checkpoint,
 
 Those files are **Apache-2.0**: they are published by Gradium under that licence, which permits
 redistribution and commercial use. They are the files of `gradium/phonon-31m-en` at commit
-`92741c5b07d085ff840e26fea8ce43110b87852f`. That repository ships no separate `LICENSE` file, and
-its model card, which names no copyright holder, is the only licence statement; the Apache-2.0
-text above is the licence text. The files are unmodified.
+`0a1604157a6c659480e779361a61f809451d0d49`. That repository's model card, which names no
+copyright holder, is the only licence statement; the Apache-2.0 text above is the licence text.
+Upstream added a separate Apache-2.0 `LICENSE` file in `8f7a37c94a4c58b04c8287300c53f11d2e208eae`;
+the pinned commit includes it. The files are unmodified.
 
 ## Upstream models
 
