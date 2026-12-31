@@ -137,7 +137,9 @@
   4.4 s / 5.8 s; values past ±1 got less predictable, so do not widen it without listening.
 - **Voice names come from the catalog's `voices.jsonl`, not the file names.** Catalog files are
   named by voice id (`NbpkqMVS3CJeq2j8.safetensors`), so dropping the listing loses only the
-  friendly names. `voices.json` (the model manifest) is accepted as a fallback.
+  friendly names. `putVoices` drops stored records an import supersedes (same `voiceId`, or the
+  old record named by the incoming voice's id), so re-importing after a stale listing replaces
+  the id-named entries instead of leaving duplicates. `voices.json` (the model manifest) is accepted as a fallback.
 - **The model importer filters.** Only `config.json`, `tokenizer.json`, one weights file
   (`model.q8.gguf` or `model.safetensors`) and the voices the manifest names are stored. Do not
   go back to copying the whole repo: `hf download` pulls ~260 MB of extra quants and

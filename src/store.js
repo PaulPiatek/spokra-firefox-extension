@@ -162,10 +162,31 @@ export async function getVoice(name) {
   }
 }
 
+/**
+ * Names already stored that an import supersedes: the same voice imported under its file name
+ * (when the catalog listing was missing or stale) or under a name upstream has since changed.
+ */
+export function staleVoiceNames(existing, incoming) {
+  const incomingNames = new Set(incoming.map((voice) => voice.name));
+  const byId = new Map();
+  for (const voice of incoming) {
+    if (voice.voiceId) byId.set(voice.voiceId, voice);
+  }
+  const stale = [];
+  for (const record of existing) {
+    if (incomingNames.has(record.name)) continue;
+    if ((record.voiceId && byId.has(record.voiceId)) || byId.has(record.name)) stale.push(record.name);
+  }
+  return stale;
+}
+
 /** Add or replace voices from `collectVoiceFiles`. */
 export async function putVoices(voices) {
   try {
+    const existing = await getAll(VOICES);
+    const stale = staleVoiceNames(existing, voices);
     await write(VOICES, (objectStore) => {
+      for (const name of stale) objectStore.delete(name);
       for (const voice of voices) objectStore.put({ ...metadata(voice), blob: voice.blob, addedAt: Date.now() });
     });
   } catch (error) {
