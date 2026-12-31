@@ -32,7 +32,9 @@
 - `npm run sign` — runs `npm run build` first, then builds and signs for AMO (unlisted),
   prompting for API credentials. `web-ext sign` does the packaging itself; there is no separate
   package step.
-- `npm run fetch-model -- --voice Zoey` — model/voices into `models/…`, to import in the UI.
+- `npm run fetch-model -- --voice Zoey` — model/voices into `models/…`, to import in the UI;
+  `--repo gradium/phonon-voices --out models/phonon-voices` fetches the whole voice catalog
+  (`voices.jsonl` + `voices/*.safetensors`) for Settings → Voices → Folder….
 - `npm run check-model` — hashes `models/phonon-31m-en/` against the pin in
   `THIRD_PARTY_NOTICES.md` and reports upstream checkpoint updates (network).
 - `npm run bench -- --model models/phonon-31m-en --voice Zoey` — real wasm run in Node, writes
