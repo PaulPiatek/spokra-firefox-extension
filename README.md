@@ -116,7 +116,6 @@ Or only the voices and their names (~25 MB):
 hf download gradium/phonon-voices `
   --include "voices/*.safetensors" --include "voices.jsonl" `
   --local-dir models/phonon-voices
-# or without the CLI: npm run fetch-model -- --repo gradium/phonon-voices --out models/phonon-voices
 ```
 
 Then **Settings → Voices → Folder…** and pick `models/phonon-voices` (the folder with

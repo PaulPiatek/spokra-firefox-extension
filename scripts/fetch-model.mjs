@@ -2,11 +2,7 @@
 //
 //   npm run fetch-model
 //   npm run fetch-model -- --repo gradium/phonon-40m-multilingual --voice Zoey --voice Juniper
-//   npm run fetch-model -- --repo gradium/phonon-voices --out models/phonon-voices
 //
-// The voice catalog repo is not a checkpoint: pointing --repo at it downloads voices.jsonl and
-// every voice file into --out, ready for Settings → Voices → Folder….
-
 // The multilingual 40m repo is gated: accept its terms on the model page, then pass a
 // read token (https://huggingface.co/settings/tokens) as HF_TOKEN or --token. The script
 // never runs at runtime: once the files are imported in the extension, it is offline.
@@ -69,8 +65,7 @@ function parseArgs(argv) {
 function printHelp() {
   console.log(`Usage: npm run fetch-model -- [options]
 
-  --repo <owner/name>   Hugging Face repo (default ${DEFAULT_REPO});
-                        ${VOICES_REPO} downloads the voice catalog instead
+  --repo <owner/name>   Hugging Face repo (default ${DEFAULT_REPO})
   --out <dir>           Model folder (default ${DEFAULT_OUT})
   --token <token>       Hugging Face token; or set HF_TOKEN
   --voice <name>        Also download a voice from ${VOICES_REPO};
@@ -152,21 +147,6 @@ async function fetchVoiceCatalog(options) {
     .filter(Boolean);
 }
 
-async function fetchCatalogRepo(outDir, options) {
-  const catalog = await fetchVoiceCatalog(options);
-  // The listing is tiny and names every file; always refresh it so an added voice is not nameless.
-  const listing = `${HUB}/${VOICES_REPO}/resolve/main/voices.jsonl`;
-  await downloadFile(listing, join(outDir, "voices.jsonl"), { ...options, force: true });
-  let count = 0;
-  for (const voice of catalog) {
-    const path = String(voice.filename ?? "").replace(/^\.?\//, "");
-    if (!path || path.split("/").includes("..")) continue;
-    await downloadFile(`${HUB}/${VOICES_REPO}/resolve/main/${path}`, join(outDir, path), options);
-    count++;
-  }
-  console.log(`  ✓ ${count} voice file${count === 1 ? "" : "s"} and voices.jsonl`);
-}
-
 async function mergeManifest(outDir, entries) {
   const file = join(outDir, "voices.json");
   let manifest = { default: "default-voice.safetensors" };
@@ -202,13 +182,6 @@ async function main() {
 
   if (!token(options)) console.log("No token set: fine for public repos, not for gated ones.\n");
   console.log(`Downloading ${options.repo} into ${options.out}`);
-
-  if (options.repo === VOICES_REPO) {
-    await fetchCatalogRepo(outDir, options);
-    console.log(`\nDone. Import "${options.out}" in the extension: Settings → Voices → Folder…`);
-    return;
-  }
-
   for (const file of FILES) {
     await downloadFile(`${HUB}/${options.repo}/resolve/main/${file}`, join(outDir, file), options);
   }
